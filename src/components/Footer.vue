@@ -1,5 +1,5 @@
 <template>
-  <footer class="py-6 px-6 bg-gray-950 text-gray-500 text-center text-sm">
+  <footer class="border border-2px">
     © {{ year }} Nevio. All rights reserved.
   </footer>
 </template>

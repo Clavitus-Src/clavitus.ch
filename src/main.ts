@@ -1,4 +1,5 @@
 import './assets/main.css'
+import '@fontsource/vt323'
 
 import { createApp } from 'vue'
 import App from './App.vue'

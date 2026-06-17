@@ -15,6 +15,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@fontsource/vt323": "^5.2.7",
     "vue": "^3.5.38",
     "vue-router": "^5.1.0"
   },

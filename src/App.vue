@@ -1,5 +1,8 @@
 <template>
-  <Navbar />
+  <header>
+     <Navbar />
+  </header>
+ 
   <main>
     <Hero />
     <About />

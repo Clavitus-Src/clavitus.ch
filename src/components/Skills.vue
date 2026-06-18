@@ -1,19 +1,28 @@
 <template>
-  <section id="skills" class="border border-2px">
-    <div>
-      <h2>Skills</h2>
-      <div>
-        <span
-          v-for="skill in skills"
-          :key="skill"
-        >
-          {{ skill }}
-        </span>
-      </div>
+<section id="skills">
+  <h2 class="text-4xl text-pink-500 font-bold mb-6">Skills</h2>
+
+  <div class="space-y-4">
+    <div
+      v-for="project in projects"
+      :key="project.title"
+      class="grid grid-cols-3 gap-4"
+    >
+      <h3 class="font-semibold text-2xl">{{ project.title }}</h3>
+      <p class="col-span-2 text-2xl">{{ project.description }}</p>
     </div>
-  </section>
+  </div>
+</section>
 </template>
 
 <script setup>
-const skills = ['Vue.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Git']
+
+
+
+
+const projects = [
+  { title: 'Programming language', description: 'Python, C#, JavaScript, Typescript' },
+  { title: 'Devop', description: 'Linux (CLI), Docker, Git, Proxmox, Hetzner' },
+  { title: 'Security and Privacy', description: 'PGP, AES, K-anonymity' },
+]
 </script>

@@ -3,7 +3,7 @@
      <Navbar />
   </header>
  
-  <main>
+  <main class="flex flex-col gap-24 px-6 py-16">
     <Hero />
     <About />
     <Skills />

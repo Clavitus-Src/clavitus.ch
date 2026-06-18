@@ -1,6 +1,6 @@
 <template>
   <section id="priv-projects">
-    <h2 class="text-4xl text-red-300 font-bold mb-6">Projects Privat</h2>
+    <h2 class="text-4xl text-red-300 font-bold mb-6">Private Projects</h2>
 
     <div class="relative border-l-2 border-gray-500 ml-4">
       <div

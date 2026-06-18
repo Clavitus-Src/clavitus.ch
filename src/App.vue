@@ -7,7 +7,7 @@
     <Hero />
     <About />
     <Skills />
-    <div class="flex flex-wrap gap-100">
+    <div class="flex flex-wrap gap-100" id="projects">
      <Projects />
      <PrivProjects />
     </div>

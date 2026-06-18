@@ -43,7 +43,7 @@
 <script setup>
 const timeline = [
   {
-    title: "Passgen_cli (Passwort Generator)",
+    title: "Passgen_cli (CLI Password Generator)",
     stack: ["C#"],
     link: "https://github.com/Nevio-Source/Passgen_cli",
     date: "",

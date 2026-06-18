@@ -7,7 +7,10 @@
     <Hero />
     <About />
     <Skills />
-    <Projects />
+    <div class="flex flex-wrap gap-100">
+     <Projects />
+     <PrivProjects />
+    </div>
     <Contact />
   </main>
   <Footer />
@@ -21,4 +24,5 @@ import Skills from './components/Skills.vue'
 import Projects from './components/Projects.vue'
 import Contact from './components/Contact.vue'
 import Footer from './components/Footer.vue'
+import PrivProjects from './components/PrivProjects.vue'
 </script>

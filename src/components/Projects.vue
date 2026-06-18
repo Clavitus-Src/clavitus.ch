@@ -1,5 +1,5 @@
 <template>
-  <section id="projects">
+  <section id="projects2">
     <h2 class="text-4xl text-red-600 font-bold mb-6">Projects</h2>
 
     <div class="relative border-l-2 border-gray-500 ml-4">
@@ -8,11 +8,6 @@
         :key="item.title + item.date"
         class="mb-10 ml-6 relative"
       >
-        <!-- Dot -->
-        <span
-          class="absolute -left-[7px] top-2 w-3 h-3 bg-red-500 rounded-full"
-        ></span>
-
         <!-- Title -->
         <h3 class="text-xl font-semibold text-white">
           {{ item.title }}

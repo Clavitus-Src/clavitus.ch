@@ -12,5 +12,5 @@
 <script setup>
 const priv = "nevio-src@clavitus.ch"
 
-const bui = "Nevio.Pongiluppi@swisscom.com"
+const bui = ""
 </script>

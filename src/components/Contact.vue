@@ -10,7 +10,7 @@
   </section>
 </template>
 <script setup>
-const priv = "nevio-src@clavitus.ch"
+const priv = "info@clavitus.ch"
 
 const bui = ""
 </script>

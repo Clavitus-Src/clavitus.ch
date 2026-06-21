@@ -23,6 +23,6 @@
 const projects = [
   { title: 'Programming Languages', description: 'Python, C#, JavaScript, TypeScript' },
   { title: 'DevOps', description: 'Linux (CLI), Docker, Git, Proxmox, Hetzner' },
-  { title: 'Security and Privacy', description: 'PGP, AES, K-anonymity' },
+  { title: 'Security and Privacy', description: 'PGP, AES, K-anonymity, Nmap, Wireshark' },
 ]
 </script>

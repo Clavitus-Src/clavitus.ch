@@ -45,7 +45,7 @@ const timeline = [
   {
     title: "Passgen_GUI",
     stack: ["C#"],
-    link: "https://github.com/Nevio-Source/Passgen_cli",
+    link: "https://github.com/Nevio-Source/Passgen_GUI",
     date: "26.03.2026 - 23.06.2026",
     description: "GUI Password Generator"
   },

@@ -18,3 +18,11 @@ body{
   padding: 2rem;
   font-weight: normal;
 }
+
+section {
+  scroll-margin-top: 5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}

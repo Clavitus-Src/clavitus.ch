@@ -7,10 +7,10 @@
     <Hero />
     <About />
     <Skills />
-    <div class="flex flex-wrap gap-100" id="projects">
+    <section class="flex flex-wrap gap-100" id="projects">
      <Projects />
      <PrivProjects />
-    </div>
+    </section>
     <Contact />
   </main>
   <Footer />

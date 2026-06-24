@@ -11,6 +11,7 @@
      <Projects />
      <PrivProjects />
     </section>
+    <githubWidget />
     <Contact />
   </main>
   <Footer />
@@ -25,4 +26,5 @@ import Projects from './components/Projects.vue'
 import Contact from './components/Contact.vue'
 import Footer from './components/Footer.vue'
 import PrivProjects from './components/PrivProjects.vue'
+import githubWidget from './components/github-widget.vue'
 </script>

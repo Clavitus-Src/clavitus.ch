@@ -40,22 +40,22 @@
   </section>
 </template>
 
-<script setup>
-const timeline = [
-  {
-    title: "Passgen_GUI",
-    stack: ["C#"],
-    link: "https://github.com/Nevio-Source/Passgen_GUI",
-    date: "26.03.2026 - 23.06.2026",
-    description: "GUI Password Generator"
-  },
 
-  {
-    title: "Passgen_cli",
-    stack: ["C#"],
-    link: "https://github.com/Nevio-Source/Passgen_cli",
-    date: "07.02.2026 - 30.03.2026",
-    description: "GUI Password Generator"
-  } ,
-]
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const timeline = ref([])
+
+onMounted(async () => {
+  const res = await fetch('https://api.github.com/users/Nevio-Source/repos?sort=updated')
+  const repos = await res.json()
+
+  timeline.value = repos.map(repo => ({
+    title: repo.name,
+    link: repo.html_url,
+    date: new Date(repo.created_at).toLocaleDateString('de-CH'),
+    stack: repo.language ? [repo.language] : [],
+    description: repo.description || ''
+  }))
+})
 </script>

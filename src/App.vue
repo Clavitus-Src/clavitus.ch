@@ -7,7 +7,7 @@
     <Hero />
     <About />
     <Skills />
-    <section class="flex flex-wrap gap-100" id="projects">
+    <section class="flex flex-grow gap-100" id="projects">
      <Projects />
      <PrivProjects />
     </section>

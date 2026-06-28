@@ -47,7 +47,7 @@ import { ref, onMounted } from 'vue'
 const timeline = ref([])
 
 onMounted(async () => {
-  const res = await fetch('https://api.github.com/users/Nevio-Source/repos?sort=updated')
+  const res = await fetch('https://api.github.com/users/Clavitus-Src/repos?sort=updated')
   const repos = await res.json()
 
   timeline.value = repos.map(repo => ({

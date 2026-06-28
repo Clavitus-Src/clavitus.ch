@@ -3,7 +3,7 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Impressum Angaben gemäss Art. 3 UWG Verantwortliche Person Nevio Website clavitus.ch Kontakt info@clavitus.ch Haftungsausschluss Der Autor übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der auf dieser Website bereitgestellten Inhalte. Die Nutzung der Inhalte erfolgt auf eigene Gefahr. Links zu externen Websites Diese Website enthält Links zu externen Websites Dritter. Für deren Inhalte wird keine Haftung übernommen, da die Verantwortung bei den jeweiligen Betreibern liegt. Urheberrecht Die Inhalte dieser Website sind urheberrechtlich geschützt. Jede Verwendung ausserhalb des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des Autors. Schweiz · Stand: Juni 2026
+Impressum Angaben gemäss Art. 3 UWG Verantwortliche Person Clavitus Website clavitus.ch Kontakt info@clavitus.ch Haftungsausschluss Der Autor übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der auf dieser Website bereitgestellten Inhalte. Die Nutzung der Inhalte erfolgt auf eigene Gefahr. Links zu externen Websites Diese Website enthält Links zu externen Websites Dritter. Für deren Inhalte wird keine Haftung übernommen, da die Verantwortung bei den jeweiligen Betreibern liegt. Urheberrecht Die Inhalte dieser Website sind urheberrechtlich geschützt. Jede Verwendung ausserhalb des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des Autors. Schweiz · Stand: Juni 2026
 -----BEGIN PGP SIGNATURE-----
 
 iQIzBAEBCgAdFiEEGXmeiQXIgsumaY5wkBpMcW/sgUUFAmo/4KEACgkQkBpMcW/s

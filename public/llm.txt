@@ -16,7 +16,7 @@ The main page contains the following sections:
 
 ## Personal Profile
 
-Name: Nevio  
+Name: Clavitus  
 Age: 18  
 Occupation: Software Developer Apprentice (Year 1)
 
@@ -54,24 +54,6 @@ Notable personal project:
 - Nmap
 - Wireshark
 
-## Projects
-
-### Professional / Work Experience
-- Full Stack Developer @ SiteLab (05.11.2025 – 27.03.2026)
-  Tech: NestJS, Vue.js, Prisma
-
-- Internship in ODP Core Team (11.08.2025 – 31.10.2025)
-  Tech: Docker, Ansible, Git, Markdown
-
-- Onboarding @ DNA
-  Focus: Python basics
-
-### Private Projects
-
-- Nevio-Source (08.02.2026)
-- Passgen_GUI (23.06.2026) — C#, GUI password generator
-- get_buddah (04.04.2026) — Shell tool returning quotes in terminal
-- Passgen_cli (20.01.2026) — C#, CLI password generator
 
 ## Contact
 

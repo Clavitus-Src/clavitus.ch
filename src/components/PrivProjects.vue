@@ -9,9 +9,9 @@
         class="mb-10 ml-6 relative"
       >
         <!-- Title -->
-        <h3 class="text-xl font-semibold text-white">
+        <h3 class="text-xl font-semibold text-white flex">
           
-         <a :href="item.link">{{ item.title }}</a> 
+         <a :href="item.link" class=" flex gap-2 justify-center items-center">{{ item.title }}<img src="https://github.githubassets.com/favicons/favicon-dark.png" alt="Github"></a> 
           
         </h3>
 

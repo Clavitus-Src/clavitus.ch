@@ -5,6 +5,8 @@
     <h3 class="text-2xl">> Age: {{ age }}</h3>
     <h3 class="text-2xl">> Apprenticeship: Software Developer</h3>
     <h3 class="text-2xl">> Apprenticeship year: 1</h3>
+    <img class="mt-15" width="15%" height="auto" src="https://img1.picmix.com/output/stamp/normal/9/7/6/1/2391679_c54c1.gif" alt="">
+  
   </section>
 </template>
 <script setup>

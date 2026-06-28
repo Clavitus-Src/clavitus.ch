@@ -7,6 +7,7 @@
     <Hero />
     <About />
     <Skills />
+    <img width="15%" height="auto" src="https://i.pinimg.com/originals/1a/01/5f/1a015f044ca3b2ab541f7e246913a246.gif?nii=t" alt="">
     <section class="flex flex-grow gap-100" id="projects">
      <Projects />
      <PrivProjects />
@@ -15,9 +16,11 @@
     <Contact />
   </main>
   <Footer />
+  <easrerEgg />
 </template>
 
 <script setup>
+import easrerEgg from '@/components/easrer-egg.vue'
 import Navbar from '../components/Navbar.vue'
 import Hero from '../components/Hero.vue'
 import About from '../components/About.vue'

@@ -12,5 +12,6 @@ I have a particular interest in cryptography and security. For example, I built 
 In my free time, I also enjoy spending time with friends and use every opportunity to learn new things and explore new ideas.
       </p>
     </div>
+    <img class="mt-10" width="15%" height="auto" src="https://media.tenor.com/VqQyx_FNvQoAAAAi/popcat-pop.gif" alt="">
   </section>
 </template>

@@ -11,7 +11,7 @@
   </section>
 
   <section class="flex justify-center border-4 border-gray-100 rounded-md">
-    <div class="p-8 markdown" v-html="renderedText"></div>
+    <div class="p-8 text-2xl markdown" v-html="renderedText"></div>
   </section>
 
   <section class="mt-20">
@@ -43,7 +43,7 @@ const renderedText = computed(() => marked(props.text))
 .markdown h1 { font-size: 2rem; font-weight: bold; margin-bottom: 1rem; }
 .markdown h2 { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.75rem; }
 .markdown h3 { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; }
-.markdown p  { margin-bottom: 1rem; line-height: 1.7; }
+.markdown p  { margin-bottom: 1.1rem; line-height: 1.7; }
 .markdown ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
 .markdown ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
 .markdown li { margin-bottom: 0.25rem; }

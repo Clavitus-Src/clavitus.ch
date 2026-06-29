@@ -13,6 +13,7 @@
      <PrivProjects />
     </section>
     <githubWidget />
+    <post />
     <Contact />
   </main>
   <Footer />
@@ -20,6 +21,7 @@
 </template>
 
 <script setup>
+import post from '@/components/post.vue'
 import easrerEgg from '@/components/easrer-egg.vue'
 import Navbar from '../components/Navbar.vue'
 import Hero from '../components/Hero.vue'

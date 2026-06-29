@@ -1,4 +1,9 @@
 <template>
+  <section>
+    <a href="/">
+     <p class="text-4xl">↩</p>
+    </a>
+  </section>
   <section class="flex justify-center text-5xl mb-10">
     <h1>
       {{ title }}

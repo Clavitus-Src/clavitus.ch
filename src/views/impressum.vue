@@ -1,9 +1,4 @@
 <template>
-<section>
-    <a href="/">
-     <p class="text-4xl">↩</p>
-    </a>
-  </section>
     <TextBlock text="-----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 

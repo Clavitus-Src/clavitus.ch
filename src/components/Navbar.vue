@@ -22,6 +22,5 @@ const links = [
   { label: 'Projects', href: '#projects' },
   { label: 'Posts', href: '#posts'},
   { label: 'Contact', href: '#contact' },
-  { label: 'PGP', href: '/info_info@clavitus.ch-0x901A4C716FEC8145-pub.asc'},
 ]
 </script>

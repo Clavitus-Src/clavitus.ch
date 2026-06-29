@@ -15,12 +15,23 @@ watchEffect(async () => {
   const slug = route.params.slug
   title.value = slug
 
-  const res = await fetch(`/block-posts/${slug}.md`)
-  if (res.ok) {
-    rawContent.value = await res.text()
-  } else {
-    rawContent.value = '# 404\nPost nicht gefunden.'
-    title.value = 'Nicht gefunden'
+  // block-posts zuerst
+  let res = await fetch(`/block-posts/${slug}.md`)
+  let text = await res.text()
+  if (res.ok && !text.includes('<!DOCTYPE html>')) {
+    rawContent.value = text
+    return
   }
+
+  // keys Ordner
+  res = await fetch(`/keys/${slug}`)
+  text = await res.text()
+  if (res.ok && !text.includes('<!DOCTYPE html>')) {
+    rawContent.value = text
+    return
+  }
+
+  rawContent.value = '# 404\nPost nicht gefunden.'
+  title.value = 'Nicht gefunden'
 })
 </script>

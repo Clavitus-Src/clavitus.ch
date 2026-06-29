@@ -13,7 +13,9 @@ const router = createRouter({
     },
     { path: '/impressum', component: impressum},
     { path: '/easteregg', component: egg},
-    { path: '/post/:slug', component: posts }
+    { path: '/post/:slug(.*)', component: posts },
+    { path: '/post/:slug', component: posts },
+    
   ]
 })
 

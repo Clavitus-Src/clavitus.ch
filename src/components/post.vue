@@ -7,10 +7,17 @@
         v-for="slug in slugs"
         :key="slug"
         :to="`/post/${slug}`"
-        class="text-2xl font-bold p-4 bg-neutral-800 rounded-md m-5"
+        class="text-2xl font-bold p-4 bg-neutral-800 rounded-md m-5 flex items-center gap-2"
         >
-    
-        {{ slug }}
+
+          <span>{{ slug }}</span>
+
+          <img
+            src="/assets/click-svgrepo-com.svg"
+            alt="click"
+            class="w-8 h-8"
+          />
+
         </RouterLink>
         </div>
    </section>

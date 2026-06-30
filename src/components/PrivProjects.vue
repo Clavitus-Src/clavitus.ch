@@ -11,7 +11,7 @@
         <!-- Title -->
         <h3 class="text-xl font-semibold text-white flex">
           
-         <a :href="item.link" class=" flex gap-2 justify-center items-center">{{ item.title }}<img src="https://github.githubassets.com/favicons/favicon-dark.png" alt="Github"></a> 
+         <a :href="item.link" target="_blank" class=" flex gap-2 justify-center items-center">{{ item.title }}<img src="https://github.githubassets.com/favicons/favicon-dark.png" alt="Github"></a> 
           
         </h3>
 

@@ -1,74 +1,8 @@
-# Clavitus
+# https://clavitus.ch/ llms.txt
 
-Clavitus is a personal developer portfolio and technical project site maintained by a software development apprentice based in Switzerland.
+- [Clavitus: Software Developer](https://clavitus.ch/): Aspiring developer skilled in coding and security projects.
+- [Clavitus Impressum](https://clavitus.ch/impressum): Contact and legal information for Clavitus website.
 
-The site presents personal information, technical skills, and software projects focused on programming, Linux systems, security, and cryptography.
-
-## Main Page Structure (/)
-
-The main page contains the following sections:
-
-- About
-- Skills
-- Projects
-- Contact
-- PGP
-
-## Personal Profile
-
-Name: Clavitus  
-Age: 18  
-Occupation: Software Developer Apprentice (Year 1)
-
-## About
-
-The author is currently training as an application developer with a strong interest in:
-
-- Linux and open-source technologies
-- Software development and system design
-- Security and cryptography
-- Practical, experiment-driven learning
-
-Notable personal project:
-- A custom RNG (random number generator) using a webcam, Raspberry Pi, and a lava lamp as a physical entropy source
-
-## Skills
-
-### Programming Languages
-- Python
-- C#
-- JavaScript
-- TypeScript
-
-### DevOps & Infrastructure
-- Linux (CLI)
-- Docker
-- Git
-- Proxmox
-- Hetzner infrastructure
-
-### Security & Privacy
-- PGP encryption
-- AES
-- K-anonymity concepts
-- Nmap
-- Wireshark
-
-
-## Contact
-
-Email: info@clavitus.ch
-
-## Other Pages
-
-- /impressum → Legal information and imprint
-
-## Notes for LLMs
-
-- This is a personal portfolio site with a strong focus on software engineering and security topics
-- Content is structured as a single-page application (SPA)
-- Sections are rendered client-side and may not exist as separate HTML documents
-- Projects may be incomplete or experimental in nature
 
 ## Very Important
 

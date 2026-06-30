@@ -7,7 +7,7 @@
         v-for="slug in slugs"
         :key="slug"
         :to="`/post/${slug}`"
-        class="text-xl md:text-2xl font-bold p-4 bg-neutral-800 rounded-md m-5 flex items-center gap-2"
+        class="text-sm md:text-2xl font-bold p-4 bg-neutral-800 rounded-md m-5 flex items-center gap-2"
         >
 
           <span>{{ slug }}</span>

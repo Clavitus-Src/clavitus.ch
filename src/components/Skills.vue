@@ -6,7 +6,7 @@
     <div
       v-for="project in projects"
       :key="project.title"
-      class="grid grid-cols-3 gap-4"
+      class="grid grid-cols-3 gap-20 md:gap-4"
     >
       <h3 class="font-semibold text-2xl">{{ project.title }}</h3>
       <p class="col-span-2 text-2xl">{{ project.description }}</p>

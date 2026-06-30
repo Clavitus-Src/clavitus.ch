@@ -25,16 +25,35 @@ onMounted(() => {
 .my-calendar {
   padding: 16px;
   border-radius: 12px;
-  background: #1a1a1a;
-  display: inline-block;
+  background: #171819;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #444 #171819;
+  box-sizing: border-box;
 }
 
-/* Jede Box quadratisch mit Abstand */
+.my-calendar::-webkit-scrollbar {
+  height: 6px;
+}
+.my-calendar::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+/* Innerer Wrapper darf nie schrumpfen, sonst quetscht es die Boxen */
+.my-calendar > div {
+  min-width: max-content;
+}
+
+/* Jede Box quadratisch mit Abstand - fluid via clamp() */
 .my-calendar td.ContributionCalendar-day {
-  width: 12px !important;
-  height: 12px !important;
-  border-radius: 3px !important;
+  width: clamp(6px, 1.6vw, 11px) !important;
+  height: clamp(6px, 1.6vw, 11px) !important;
+  border-radius: 2px !important;
   padding: 0 !important;
   outline: 2px solid #171819 !important;
 }
@@ -46,41 +65,12 @@ onMounted(() => {
 .my-calendar td[data-level="3"] { background-color: #b65a5a !important; }
 .my-calendar td[data-level="4"] { background-color: #bd3d3d !important; }
 
-.my-calendar .sr-only {
-  display: none !important;
-
-}
-
-/* Oder alle Skip-Links */
-.my-calendar a[href^="#"] {
-  display: none !important;
-}
-
-.my-calendar .float-right {
-  display: none !important;
-}
-
-/* Legende "Less / More" komplett ausblenden */
-.my-calendar .contrib-legend {
-  display: none !important;
-}
-
-/* Falls der Selektor nicht greift */
-.my-calendar div[id^="contribution-graph-legend"] {
-  display: none !important;
-}
-
-/* "Learn how we count contributions" Link */
-.my-calendar a[href*="why-are-my-contributions"] {
-  display: none !important;
-}
-
-/* Less / More Text */
-.my-calendar .contrib-legend {
-  display: none !important;
-}
-
-/* Kompletter Footer-Bereich */
+.my-calendar .sr-only,
+.my-calendar a[href^="#"],
+.my-calendar .float-right,
+.my-calendar .contrib-legend,
+.my-calendar div[id^="contribution-graph-legend"],
+.my-calendar a[href*="why-are-my-contributions"],
 .my-calendar .contrib-footer {
   display: none !important;
 }
@@ -88,12 +78,36 @@ onMounted(() => {
 /* Text (Monate, Wochentage) */
 .my-calendar .ContributionCalendar-label {
   color: #888 !important;
-  font-size: 11px !important;
+  font-size: clamp(8px, 1.8vw, 11px) !important;
 }
 
 /* Tabelle selbst */
 .my-calendar table {
   border-collapse: separate !important;
-  border-spacing: 3px !important;
+  border-spacing: clamp(1px, 0.4vw, 3px) !important;
+}
+
+/* Kleine Screens: weniger Padding, Wochentag-Labels ausblenden für mehr Platz */
+@media (max-width: 480px) {
+  .my-calendar {
+    padding: 10px 8px;
+    border-radius: 8px;
+  }
+
+  .my-calendar .ContributionCalendar-label[x] {
+    display: none;
+  }
+}
+
+/* Sehr kleine Screens: minimal-kompakt */
+@media (max-width: 360px) {
+  .my-calendar td.ContributionCalendar-day {
+    width: 5px !important;
+    height: 5px !important;
+  }
+
+  .my-calendar table {
+    border-spacing: 1px !important;
+  }
 }
 </style>

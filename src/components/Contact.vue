@@ -11,6 +11,5 @@
 </template>
 <script setup>
 const priv = "info@clavitus.ch"
-
 const bui = ""
 </script>

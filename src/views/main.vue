@@ -17,12 +17,12 @@
     <Contact />
   </main>
   <Footer />
-  <easrerEgg />
+  <easterEgg />
 </template>
 
 <script setup>
 import post from '@/components/post.vue'
-import easrerEgg from '@/components/easrer-egg.vue'
+import easterEgg from '@/components/easter-egg.vue'
 import Navbar from '../components/Navbar.vue'
 import Hero from '../components/Hero.vue'
 import About from '../components/About.vue'

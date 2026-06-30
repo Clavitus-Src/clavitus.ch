@@ -8,7 +8,7 @@
           </a>
         </li>
         <li>
-          <RouterLink to="/post/info_info@clavitus.ch-0x901A4C716FEC8145-pub.asc">GPG</RouterLink>
+          <RouterLink to="/post/info_info@clavitus.ch-0x901A4C716FEC8145-pub.asc">PGP</RouterLink>
         </li>
       </ul>
     </div>

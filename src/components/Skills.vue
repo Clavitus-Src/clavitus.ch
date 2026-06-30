@@ -16,12 +16,6 @@
 </template>
 
 <script setup>
-import { title } from 'process';
-
-
-
-
-
 const projects = [
   { title: 'Programming Languages', description: 'Python, C#, JavaScript, TypeScript' },
   { title: 'DevOps', description: 'Linux (CLI), Docker, Git, Proxmox, Hetzner' },

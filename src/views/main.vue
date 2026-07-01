@@ -7,7 +7,9 @@
     <Hero />
     <About />
     <Skills />
-    <img width="15%" height="auto" src="https://i.pinimg.com/originals/1a/01/5f/1a015f044ca3b2ab541f7e246913a246.gif?nii=t" alt="cat">
+    <div class="md:flex md:justify-center">
+       <img class="w-1/1 md:w-1/5" height="auto" src="https://i.pinimg.com/originals/1a/01/5f/1a015f044ca3b2ab541f7e246913a246.gif?nii=t" alt="cat">/
+    </div>
     <section class="flex flex-col md:flex-row flex-grow gap-6 md:gap-100" id="projects">
      <Projects />
      <PrivProjects />

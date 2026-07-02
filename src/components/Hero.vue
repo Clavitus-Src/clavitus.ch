@@ -8,7 +8,7 @@
     <h3 class="text-2xl">> Apprenticeship year: 1</h3>
     </div>
  
-    <img class="mt-15 w-1/1 md:w-1/3 " height="auto" src="https://img1.picmix.com/output/stamp/normal/9/7/6/1/2391679_c54c1.gif" alt="cat">
+    <img class="mt-15 w-1/1 md:w-1/3 rounded-full" height="auto" src="/assets/pfp.png" alt="clavitus profiel picture">
   
   </section>
 </template>

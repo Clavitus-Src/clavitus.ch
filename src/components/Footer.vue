@@ -7,6 +7,9 @@
     <div class="flex items-center justify-center">
       <a href="/impressum">Impressum</a>
     </div>
+    <div class="flex items-center justify-center">
+      <iframe style="border: 0px; height: 80px;" src="https://tawaki.sh/navigation"></iframe>
+    </div>
   </footer>
 </template>
 

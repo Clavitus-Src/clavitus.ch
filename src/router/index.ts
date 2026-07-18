@@ -3,6 +3,7 @@ import Main from '../views/main.vue'
 import impressum from '@/views/impressum.vue'
 import egg from '@/views/egg.vue'
 import posts from '@/views/posts.vue'
+import not_found from '@/views/404.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -15,6 +16,8 @@ const router = createRouter({
     { path: '/easteregg', component: egg},
     { path: '/post/:slug(.*)', component: posts },
     { path: '/post/:slug', component: posts },
+
+    { path: '/:pathMatch(.*)*', component: not_found}
     
   ]
 })

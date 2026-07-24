@@ -1,6 +1,6 @@
 <template >
-  <footer class="">
-    <div class="flex flex-warap gap-3 items-center justify-center">
+  <footer class="border-t">
+    <div class="flex flex-warap gap-3 items-center justify-center mt-5">
      © {{ year }} Clavitus. All rights reserved. 
      <a href="https://github.com/Clavitus-Src" target="_blank"><img src="https://github.githubassets.com/favicons/favicon-dark.png" alt="Github"></a>
     </div>

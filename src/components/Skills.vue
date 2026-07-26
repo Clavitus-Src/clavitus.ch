@@ -20,7 +20,6 @@
 </template>
 
 <script setup>
-
 const projects = [
   { title: 'Programming Languages', description: 'Python, C#, JavaScript, TypeScript' },
   { title: 'DevOps', description: 'Linux (CLI), Docker, Git, Proxmox, Hetzner' },

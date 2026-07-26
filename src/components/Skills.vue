@@ -20,7 +20,6 @@
 </template>
 
 <script setup>
-import { title } from 'process';
 
 const projects = [
   { title: 'Programming Languages', description: 'Python, C#, JavaScript, TypeScript' },

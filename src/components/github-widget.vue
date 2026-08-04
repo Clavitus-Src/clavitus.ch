@@ -1,113 +1,132 @@
 <template>
-  <div ref="calendar" class="my-calendar"></div>
+  <div class="w-full max-w-full overflow-x-auto rounded-2xl bg-neutral-900 p-5 shadow-sm ring-1 ring-white/5">
+    <div v-if="loading" class="py-8 text-center text-sm text-neutral-500">
+      Lade Contributions…
+    </div>
+    <div v-else-if="error" class="py-8 text-center text-sm text-neutral-500">
+      Daten konnten nicht geladen werden.
+    </div>
+
+    <div v-else class="flex justify-center">
+      <div class="inline-flex min-w-max flex-col gap-2">
+        <!-- Monats-Labels -->
+        <div class="ml-8 flex text-[11px] text-neutral-500">
+          <span
+            v-for="(label, i) in monthLabels"
+            :key="i"
+            class="shrink-0"
+            :style="{ width: `${label.span * 14}px` }"
+          >
+            {{ label.text }}
+          </span>
+        </div>
+
+        <div class="flex gap-2">
+          <!-- Wochentag-Labels -->
+          <div class="flex w-6 flex-col justify-between py-[1px] text-[10px] text-neutral-500">
+            <span>Mo</span>
+            <span>Mi</span>
+            <span>Fr</span>
+          </div>
+
+          <!-- Grid -->
+          <div class="flex gap-[3px]">
+            <div v-for="(week, wi) in weeks" :key="wi" class="flex flex-col gap-[3px]">
+              <div
+                v-for="(day, di) in week"
+                :key="`${wi}-${di}`"
+                class="h-[11px] w-[11px] rounded-[3px] transition-transform hover:scale-125"
+                :style="{ backgroundColor: levelColor(day?.level) }"
+                :title="day ? `${day.count} Contributions am ${day.date}` : ''"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Legende -->
+        <div class="ml-8 flex items-center gap-1 pt-1 text-[11px] text-neutral-500">
+          <span>Weniger</span>
+          <div
+            v-for="lvl in [0, 1, 2, 3, 4]"
+            :key="lvl"
+            class="h-[10px] w-[10px] rounded-[2px]"
+            :style="{ backgroundColor: levelColor(lvl) }"
+          />
+          <span>Mehr</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import GitHubCalendar from 'github-calendar'
-import 'github-calendar/dist/github-calendar-responsive.css'
+import { ref, onMounted, computed } from 'vue'
 
 const githubname = "Clavitus-Src"
-const calendar = ref(null)
+const loading = ref(true)
+const error = ref(false)
+const contributions = ref([])
 
-onMounted(() => {
-  GitHubCalendar(calendar.value, githubname, {
-    responsive: true,
-    tooltips: true,
-    global_stats: false,
-    cache: 24 * 60 * 60,
-    last_n_days: 365,
+const LEVEL_COLORS = ['#2d2d2d', '#ffbebe', '#d87171', '#b65a5a', '#bd3d3d']
+const levelColor = (level) => LEVEL_COLORS[level ?? 0]
+
+onMounted(async () => {
+  try {
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(githubname)}?y=last`)
+    if (!res.ok) throw new Error('Request failed')
+    const data = await res.json()
+    if (!data?.contributions?.length) throw new Error('No data')
+    contributions.value = data.contributions
+  } catch (e) {
+    error.value = true
+  } finally {
+    loading.value = false
+  }
+})
+
+const weeks = computed(() => {
+  const days = contributions.value
+  if (!days.length) return []
+
+  const result = []
+  let currentWeek = []
+  const firstDay = new Date(days[0].date).getDay()
+  for (let i = 0; i < firstDay; i++) currentWeek.push(null)
+
+  for (const day of days) {
+    currentWeek.push(day)
+    if (currentWeek.length === 7) {
+      result.push(currentWeek)
+      currentWeek = []
+    }
+  }
+  if (currentWeek.length) {
+    while (currentWeek.length < 7) currentWeek.push(null)
+    result.push(currentWeek)
+  }
+  return result
+})
+
+const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+const monthLabels = computed(() => {
+  const labels = []
+  let lastMonth = null
+
+  weeks.value.forEach((week) => {
+    const firstValidDay = week.find(d => d)
+    if (!firstValidDay) {
+      if (labels.length) labels[labels.length - 1].span++
+      return
+    }
+    const month = new Date(firstValidDay.date).getMonth()
+    if (month !== lastMonth) {
+      labels.push({ text: MONTHS[month], span: 1 })
+      lastMonth = month
+    } else {
+      labels[labels.length - 1].span++
+    }
   })
+
+  return labels
 })
 </script>
-
-<style>
-.my-calendar {
-  padding: 16px;
-  border-radius: 12px;
-  background: #171819;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #444 #171819;
-  box-sizing: border-box;
-}
-
-.my-calendar::-webkit-scrollbar {
-  height: 6px;
-}
-.my-calendar::-webkit-scrollbar-thumb {
-  background: #444;
-  border-radius: 3px;
-}
-
-/* Innerer Wrapper darf nie schrumpfen, sonst quetscht es die Boxen */
-.my-calendar > div {
-  min-width: max-content;
-}
-
-/* Jede Box quadratisch mit Abstand - fluid via clamp() */
-.my-calendar td.ContributionCalendar-day {
-  width: clamp(6px, 1.6vw, 11px) !important;
-  height: clamp(6px, 1.6vw, 11px) !important;
-  border-radius: 2px !important;
-  padding: 0 !important;
-  outline: 2px solid #171819 !important;
-}
-
-/* Farben */
-.my-calendar td[data-level="0"] { background-color: #2d2d2d !important; }
-.my-calendar td[data-level="1"] { background-color: #ffbebe !important; }
-.my-calendar td[data-level="2"] { background-color: #d87171 !important; }
-.my-calendar td[data-level="3"] { background-color: #b65a5a !important; }
-.my-calendar td[data-level="4"] { background-color: #bd3d3d !important; }
-
-.my-calendar .sr-only,
-.my-calendar a[href^="#"],
-.my-calendar .float-right,
-.my-calendar .contrib-legend,
-.my-calendar div[id^="contribution-graph-legend"],
-.my-calendar a[href*="why-are-my-contributions"],
-.my-calendar .contrib-footer {
-  display: none !important;
-}
-
-/* Text (Monate, Wochentage) */
-.my-calendar .ContributionCalendar-label {
-  color: #888 !important;
-  font-size: clamp(8px, 1.8vw, 11px) !important;
-}
-
-/* Tabelle selbst */
-.my-calendar table {
-  border-collapse: separate !important;
-  border-spacing: clamp(1px, 0.4vw, 3px) !important;
-}
-
-/* Kleine Screens: weniger Padding, Wochentag-Labels ausblenden für mehr Platz */
-@media (max-width: 480px) {
-  .my-calendar {
-    padding: 10px 8px;
-    border-radius: 8px;
-  }
-
-  .my-calendar .ContributionCalendar-label[x] {
-    display: none;
-  }
-}
-
-/* Sehr kleine Screens: minimal-kompakt */
-@media (max-width: 360px) {
-  .my-calendar td.ContributionCalendar-day {
-    width: 5px !important;
-    height: 5px !important;
-  }
-
-  .my-calendar table {
-    border-spacing: 1px !important;
-  }
-}
-</style>

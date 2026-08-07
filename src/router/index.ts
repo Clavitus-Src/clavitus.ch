@@ -14,10 +14,12 @@ const router = createRouter({
     },
     { path: '/impressum', component: impressum},
     { path: '/easteregg', component: egg},
+    { path: '/wp-admin', component: egg},
     { path: '/post/:slug(.*)', component: posts },
     { path: '/post/:slug', component: posts },
 
     { path: '/:pathMatch(.*)*', component: not_found}
+    
     
   ]
 })

@@ -2,7 +2,7 @@
    <section id="posts">
         <h2 class="text-4xl text-cyan-500 font-bold ">Posts</h2>
 
-        <div class="mt-5 flex justify-center border-2 border-fuchsia-500 rounded-md">
+        <div class="mt-5 flex justify-center border-2 border-zinc-800 rounded-md">
         <RouterLink 
         v-for="slug in slugs"
         :key="slug"

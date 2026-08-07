@@ -6,6 +6,7 @@
       <h3 class="text-2xl">> Age: {{ age }}</h3>
       <h3 class="text-2xl">> Apprenticeship: Software Developer</h3>
       <h3 class="text-2xl">> Apprenticeship year: {{ apprentice_year }}</h3>
+      <h3 class="text-2xl">> Language: DE, EN, IT</h3>
     </div>
     <img class="mt-15 w-1/1 md:w-1/3 rounded-full" height="auto" src="/assets/pfp.png" alt="clavitus profiel picture">
   </section>

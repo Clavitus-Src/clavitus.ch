@@ -26,6 +26,16 @@
         </RouterLink>
       </li>
 
+      <li
+        class="p-2 rounded-md border-2 border-transparent transition"
+        @mouseenter="setColor('status')"
+        @mouseleave="resetColor"
+        :style="{ borderColor: activeIndex === 'status' ? color : 'transparent' }"
+      >
+        
+          <a target="_blank" href="https://status.clavitus.ch/status/dash" >Status</a>
+      </li>
+
     </ul>
   </nav>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md text-white">
-    <ul class="flex pt-4 md:pt-2 justify-center items-center gap-1 md:gap-6 text-xl md:text-2xl py-2 border-b">
+    <ul class="flex pt-4 md:pt-2 justify-center items-center gap-0.5 md:gap-6 text-l md:text-2xl py-2 border-b">
 
       <li
         v-for="(link, index) in links"

@@ -56,7 +56,7 @@ const timeline = [
     title: "On Boarding @ DNA",
     stack: ["Python basics"],
     date: "",
-    description: "Python basics"
+    description: ""
   }
 ]
 </script>

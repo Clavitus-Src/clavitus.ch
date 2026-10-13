@@ -14,7 +14,7 @@
   </div>
 
   <div class="mt-10 md:flex md:justify-center">
-    <img class="w-1/1 md:w-1/5" height="auto" src="/assets/cat-eating-chips.gif" alt="cat">
+    <img class="w-1/1 md:w-1/5" height="auto" src="/assets/hii-cat.gif" alt="cat">
   </div>
 </section>
 </template>

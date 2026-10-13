@@ -1,7 +1,6 @@
 User-agent: *
 Disallow:
 
-Content-Usage: search=y, train-ai=n
 Content-Signal: search=yes, ai-input=no, ai-train=no
 
 Sitemap: https://clavitus.ch/sitemap.xml

@@ -17,9 +17,11 @@
   </main>
   <Footer />
   <easterEgg />
+  <FakeNotification />
 </template>
 
 <script setup>
+import FakeNotification from '@/components/FakeNotification.vue'
 import post from '@/components/post.vue'
 import easterEgg from '@/components/easter-egg.vue'
 import Navbar from '../components/Navbar.vue'

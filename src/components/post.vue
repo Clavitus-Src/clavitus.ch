@@ -12,11 +12,10 @@
 
           <span>{{ slug }}</span>
 
-          <img
-            src="/assets/click-svgrepo-com.svg"
-            alt="click"
-            class="w-8 h-8"
-          />
+  <div class="relative w-8 h-8 shrink-0">
+    <img src="/assets/click-svgrepo-com.svg" alt="click" class="w-8 h-8">
+    <span class="absolute inset-0 rounded-full border-2 border-withe-500 ping-pause pointer-events-none"></span>
+  </div>
 
         </RouterLink>
         </div>

@@ -8,7 +8,10 @@
       <h3 class="text-2xl">> Apprenticeship year: {{ apprentice_year }}</h3>
       <h3 class="text-2xl">> Language: DE, EN, IT</h3>
     </div>
-    <img class="mt-15 w-1/1 md:w-1/3 rounded-full" height="auto" src="/assets/pfp.png" alt="clavitus profiel picture">
+<div class="relative mt-10 w-full md:w-1/3 p-1">
+  <span class="absolute inset-0 rounded-full border-4 border-green-500/60 shadow-[0_0_8px_rgba(34,197,94,0.6),0_0_20px_rgba(34,197,94,0.35),inset_0_0_8px_rgba(34,197,94,0.4)] animate-pulse"></span>
+  <img class="relative w-full h-auto rounded-full" src="/assets/pfp.png" alt="clavitus profile picture">
+</div>
   </section>
 </template>
 

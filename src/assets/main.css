@@ -43,13 +43,15 @@ html {
 }
 
 
+
 body {
   background-color: #000;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 0.075rem, transparent 0.075rem),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 0.075rem, transparent 0.075rem);
+  background-size: 2.5rem 2.5rem;
 }
+
 
 
 @keyframes ping-pause {

@@ -9,7 +9,7 @@
       {{ title }}
     </h1>
   </section>
-  <section class="flex justify-center md:border-4 border-gray-100 rounded-md mx-2 md:mx-0">
+  <section class="flex justify-center md:border-4 border-gray-100 rounded-md mx-2 md:mx-0 bg-neutral-800">
     <div class="p-4 md:p-8 text-lg md:text-2xl markdown w-full md:w-auto" v-html="renderedText"></div>
   </section>
   <section class="mt-10 md:mt-20 mb-6 px-2 md:px-0">

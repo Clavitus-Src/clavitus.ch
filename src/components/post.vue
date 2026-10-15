@@ -2,7 +2,8 @@
    <section id="posts">
         <h2 class="text-4xl text-cyan-500 font-bold ">Posts</h2>
 
-        <div class="mt-5 flex justify-center border-2 border-neutral-900 rounded-md bg-neutral-900">
+        <div class="mt-5 md:flex md:flex-wrap md:gap-1 justify-center border-2 border-neutral-900 rounded-md bg-neutral-900">
+        
         <RouterLink 
         v-for="slug in slugs"
         :key="slug"
@@ -12,10 +13,10 @@
 
           <span>{{ slug }}</span>
 
-  <div class="relative w-8 h-8 shrink-0">
-    <img src="/assets/click-svgrepo-com.svg" alt="click" class="w-8 h-8">
-    <span class="absolute inset-0 rounded-full border-2 border-withe-500 ping-pause pointer-events-none"></span>
-  </div>
+          <div class="relative w-8 h-8 shrink-0">
+            <img src="/assets/click-svgrepo-com.svg" alt="click" class="w-8 h-8">
+            <span class="absolute inset-0 rounded-full border-2 border-withe-500 ping-pause pointer-events-none"></span>
+          </div>
 
         </RouterLink>
         </div>

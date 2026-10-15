@@ -20,17 +20,56 @@
 </template>
 
 <script setup>
+import { computed, watch, nextTick, onMounted } from 'vue'
+import { marked } from 'marked'
+import mermaid from 'mermaid'
+
+mermaid.initialize({ startOnLoad: false, theme: 'dark' })
+
+marked.use({
+  renderer: {
+    code({ text, lang }) {
+      if (lang === 'mermaid') {
+        return `<div class="mermaid">${text}</div>`
+      }
+      return false
+    }
+  },
+  extensions: [{
+    name: 'highlight',
+    level: 'inline',
+    start(src) { return src.indexOf('==') },
+    tokenizer(src) {
+      const match = /^==(?=\S)([\s\S]*?\S)==/.exec(src)
+      if (match) {
+        return { type: 'highlight', raw: match[0], text: match[1] }
+      }
+    },
+    renderer(token) {
+      return `<mark>${this.parser.parseInline(token.tokens || [{ type: 'text', raw: token.text, text: token.text }])}</mark>`
+    }
+  }]
+})
+
 const props = defineProps({
   title: String,
   text: String
 })
+
 function copycb() {
   navigator.clipboard.writeText(props.text)
   alert("Text Copied")
 }
-import { computed } from 'vue'
-import { marked } from 'marked'
+
 const renderedText = computed(() => marked(props.text))
+
+async function runMermaid() {
+  await nextTick()
+  mermaid.run({ querySelector: '.markdown .mermaid' })
+}
+
+onMounted(runMermaid)
+watch(renderedText, runMermaid)
 </script>
 
 <style>

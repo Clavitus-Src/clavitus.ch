@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
+
+/*
 @font-face {
   font-family: 'VT323';
   src: url('./assets/fonts/vt323.woff2') format('woff2');
   font-display: swap;
 }
+*/
 
 body{
   background-color: #171819;

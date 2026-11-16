@@ -1,0 +1,54 @@
+---
+const timeline = [
+  {
+    title: "Full Stack Developer @ SiteLab",
+    stack: ["NestJS", "Vue.js", "Prisma"],
+    date: "05.11.2025 - 27.03.2026",
+    description: "",
+  },
+  {
+    title: "Internship in ODP Core Team",
+    stack: ["Docker", "Ansible", "Git", "Markdown"],
+    date: "11.08.2025 - 31.10.2025",
+    description: "",
+  },
+  {
+    title: "On Boarding @ DNA",
+    stack: ["Python basics"],
+    date: "",
+    description: "",
+  },
+];
+---
+
+<section id="projects2">
+  <h2 class="text-4xl text-red-600 font-bold mb-6">Projects</h2>
+
+  <div class="relative border-l-2 border-gray-500 ml-4">
+    {timeline.map((item) => (
+      <div class="mb-10 ml-6 relative">
+        {/* Title */}
+        <h3 class="text-xl font-semibold text-white">{item.title}</h3>
+
+        {/* Date */}
+        <p class="text-m text-gray-400">{item.date}</p>
+
+        {/* Stack */}
+        {item.stack?.length ? (
+          <div class="flex flex-wrap gap-2 mt-2">
+            {item.stack.map((tech) => (
+              <span class="text-s px-2 py-1 border border-gray-600 rounded text-gray-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        {/* Description */}
+        {item.description ? (
+          <p class="mt-2 text-gray-300">{item.description}</p>
+        ) : null}
+      </div>
+    ))}
+  </div>
+</section>

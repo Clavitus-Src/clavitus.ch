@@ -1,27 +1,10 @@
 # Portfolio
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal developer portfolio of Clavitus, built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+Astro renders every page as static HTML. Interactive bits (GitHub widgets, the fake
+notification, mermaid diagrams, copy-to-clipboard) run as small vanilla `<script>`
+islands, so no client-side framework is shipped.
 
 ## Project Setup
 
@@ -29,26 +12,41 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+## Commands
 
-```sh
-npm run dev
+All commands are run from the project root:
+
+| Command           | Action                                   |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the dev server at `localhost:4321` |
+| `npm run build`   | Build the production site to `./dist/`   |
+| `npm run preview` | Preview the production build locally     |
+| `npm run check`   | Type-check the project (`astro check`)   |
+| `npm run lint`    | Lint the project with ESLint             |
+| `npm run format`  | Format the project with Prettier         |
+
+## Project Structure
+
+```
+src/
+├── components/     # Astro components (static markup + vanilla JS islands)
+├── layouts/        # Base layout with global <head> meta tags
+├── lib/            # Markdown rendering + build-time post helpers
+├── pages/          # File-based routes (Astro)
+│   ├── index.astro
+│   ├── impressum.astro
+│   ├── easteregg.astro
+│   ├── wp-admin.astro
+│   ├── 404.astro
+│   └── post/[...slug].astro
+└── styles/         # Global CSS (Tailwind + custom styles)
 ```
 
-### Type-Check, Compile and Minify for Production
+Blog posts and the PGP public key live in `public/block-posts/*.md` and
+`public/keys/*`, and are read at **build time** into static `/post/<slug>` pages.
 
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
-
-### Push it like this on the server
+## Push it like this on the server
 
 ```bash
-npm run build && scp -r  dist/* root@clavitus.dmz:/var/www/portfolio
+npm run build && scp -r dist/* root@clavitus.dmz:/var/www/portfolio
 ```

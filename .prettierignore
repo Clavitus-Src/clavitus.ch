@@ -1,0 +1,7 @@
+# Build output
+dist/
+node_modules/
+.astro/
+
+# Signed / verbatim content – formatting would break PGP signatures
+public/

@@ -1,0 +1,88 @@
+---
+import "../styles/main.css";
+import "@fontsource/vt323";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Clavitus | Dev Portfolio",
+  description = "Personal developer portfolio of Clavitus. Projects in software development, Linux, self-hosting, cybersecurity and web technologies.",
+} = Astro.props;
+
+const canonical = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://clavitus.ch",
+);
+const previewImage = new URL(
+  "/preview.png",
+  Astro.site ?? "https://clavitus.ch",
+).href;
+---
+
+<!doctype html>
+<html lang="EN">
+  <head>
+    <!-- Basic -->
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- Title -->
+    <title>{title}</title>
+
+    <!-- SEO -->
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="developer, portfolio, linux, cybersecurity, vue, typescript, self-hosting, programming"
+    />
+    <meta name="author" content="Clavitus" />
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Theme color (mobile browser UI) -->
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Open Graph (Discord, WhatsApp, LinkedIn, Facebook preview) -->
+    <meta property="og:title" content={title} />
+    <meta
+      property="og:description"
+      content="Software development, Linux, cybersecurity and technical projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={previewImage} />
+
+    <!-- Twitter / X preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta
+      name="twitter:description"
+      content="Software development, Linux and technical projects."
+    />
+    <meta name="twitter:image" content={previewImage} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonical.href} />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<div
+  data-github-widget
+  class="w-full max-w-full overflow-x-auto rounded-2xl bg-neutral-900 p-5 shadow-sm ring-1 ring-white/5"
+>
+  <div data-loading class="py-8 text-center text-sm text-neutral-300">
+    Lade Contributions…
+  </div>
+  <div data-error class="hidden py-8 text-center text-sm text-neutral-300">
+    Daten konnten nicht geladen werden.
+  </div>
+  <div data-content class="hidden mx-auto flex w-max flex-col gap-2"></div>
+</div>
+
+<script>
+  const GITHUB_USER = "Clavitus-Src";
+
+  const LEVEL_COLORS = ["#2d2d2d", "#ffbebe", "#d87171", "#b65a5a", "#bd3d3d"];
+  const WEEKDAYS = ["", "Mo", "", "Mi", "", "Fr", ""];
+  const MONTHS = [
+    "Jan",
+    "Feb",
+    "Mär",
+    "Apr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Dez",
+  ];
+
+  interface Day {
+    date: string;
+    count: number;
+    level?: number;
+  }
+
+  type Week = (Day | null)[];
+
+  const levelColor = (level: number | undefined) =>
+    LEVEL_COLORS[level ?? 0] ?? LEVEL_COLORS[0]!;
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function buildWeeks(days: Day[]): Week[] {
+    if (!days.length) return [];
+
+    const result: Week[] = [];
+    let currentWeek: (Day | null)[] = [];
+
+    // UTC, sonst kann der Wochentag je nach Zeitzone verrutschen
+    const firstDay = new Date(days[0]!.date).getUTCDay();
+    for (let i = 0; i < firstDay; i++) currentWeek.push(null);
+
+    for (const day of days) {
+      currentWeek.push(day);
+      if (currentWeek.length === 7) {
+        result.push(currentWeek);
+        currentWeek = [];
+      }
+    }
+    if (currentWeek.length) {
+      while (currentWeek.length < 7) currentWeek.push(null);
+      result.push(currentWeek);
+    }
+    return result;
+  }
+
+  function buildMonthLabels(weeks: Week[]) {
+    const labels: { text: string; col: number }[] = [];
+    let lastMonth: number | null = null;
+
+    weeks.forEach((week, wi) => {
+      const firstValidDay = week.find((d) => d);
+      if (!firstValidDay) return;
+      const month = new Date(firstValidDay.date).getUTCMonth();
+      if (month !== lastMonth) {
+        labels.push({ text: MONTHS[month] ?? "", col: wi });
+        lastMonth = month;
+      }
+    });
+
+    // Labels weglassen, die weniger als 2 Spalten Platz haben
+    return labels.filter((l, i) => {
+      const next = labels[i + 1]?.col ?? weeks.length;
+      return next - l.col >= 2;
+    });
+  }
+
+  function tooltip(day: Day | null): string {
+    if (!day) return "";
+    const word = day.count === 1 ? "Contribution" : "Contributions";
+    const date = new Date(day.date).toLocaleDateString("de-CH", {
+      timeZone: "UTC",
+    });
+    return `${day.count} ${word} am ${date}`;
+  }
+
+  const widget = document.querySelector<HTMLElement>("[data-github-widget]");
+  const loadingEl = widget?.querySelector<HTMLElement>("[data-loading]");
+  const errorEl = widget?.querySelector<HTMLElement>("[data-error]");
+  const contentEl = widget?.querySelector<HTMLElement>("[data-content]");
+
+  async function loadContributions() {
+    if (!widget || !loadingEl || !errorEl || !contentEl) return;
+    try {
+      const res = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(GITHUB_USER)}?y=last`,
+      );
+      if (!res.ok) throw new Error("Request failed");
+      const data = (await res.json()) as { contributions?: Day[] };
+      if (!data?.contributions?.length) throw new Error("No data");
+
+      const weeks = buildWeeks(data.contributions);
+      const monthLabels = buildMonthLabels(weeks);
+
+      const monthLabelHtml = monthLabels
+        .map(
+          (label) =>
+            `<span class="absolute top-0" style="left: ${label.col * 14}px">${escapeHtml(label.text)}</span>`,
+        )
+        .join("");
+
+      const weekdayHtml = WEEKDAYS.map(
+        (d) => `<span class="h-[11px]">${escapeHtml(d)}</span>`,
+      ).join("");
+
+      const gridHtml = weeks
+        .map(
+          (week) =>
+            `<div class="flex flex-col gap-[3px]">${week
+              .map((day) => {
+                const color = levelColor(day?.level);
+                const title = escapeHtml(tooltip(day));
+                return `<div class="h-[11px] w-[11px] rounded-[3px] transition-transform hover:scale-125" style="background-color: ${color}" title="${title}"></div>`;
+              })
+              .join("")}</div>`,
+        )
+        .join("");
+
+      const legendHtml = [0, 1, 2, 3, 4]
+        .map(
+          (lvl) =>
+            `<div class="h-[10px] w-[10px] rounded-[2px]" style="background-color: ${levelColor(lvl)}"></div>`,
+        )
+        .join("");
+
+      contentEl.innerHTML = `
+        <div class="relative ml-8 h-4 text-xs text-neutral-300">${monthLabelHtml}</div>
+        <div class="flex gap-2">
+          <div class="flex w-6 flex-col gap-[3px] text-[10px] leading-[11px] text-neutral-300">${weekdayHtml}</div>
+          <div class="flex gap-[3px]">${gridHtml}</div>
+        </div>
+        <div class="ml-8 flex items-center gap-1 pt-1 text-xs text-neutral-300">
+          <span>Weniger</span>
+          ${legendHtml}
+          <span>Mehr</span>
+        </div>`;
+
+      loadingEl.classList.add("hidden");
+      contentEl.classList.remove("hidden");
+
+      // ans Ende scrollen, da sind die neusten Tage
+      widget.scrollLeft = widget.scrollWidth;
+    } catch {
+      loadingEl.classList.add("hidden");
+      errorEl.classList.remove("hidden");
+    }
+  }
+
+  loadContributions();
+</script>

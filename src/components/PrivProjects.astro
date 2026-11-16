@@ -1,0 +1,84 @@
+<section id="priv-projects">
+  <h2 class="text-4xl text-red-300 font-bold mb-6">Private Projects</h2>
+
+  <div
+    class="relative border-l-2 border-gray-500 ml-4"
+    data-repo-list
+    data-empty="true"
+  >
+    <div class="mb-10 ml-6 relative text-gray-400">Loading…</div>
+  </div>
+</section>
+
+<script>
+  const GITHUB_USER = "Clavitus-Src";
+
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  const list = document.querySelector<HTMLElement>("[data-repo-list]");
+
+  async function loadRepos() {
+    if (!list) return;
+    try {
+      const res = await fetch(
+        `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated`,
+      );
+      if (!res.ok) throw new Error("Request failed");
+      const repos = (await res.json()) as Array<{
+        name: string;
+        html_url: string;
+        created_at: string;
+        language: string | null;
+        description: string | null;
+      }>;
+
+      const items = repos.map((repo) => {
+        const date = new Date(repo.created_at).toLocaleDateString("de-CH");
+        const stack = repo.language ? [repo.language] : [];
+        const description = repo.description || "";
+
+        return `
+          <div class="mb-10 ml-6 relative">
+            <h3 class="text-xl font-semibold text-white flex">
+              <a href="${escapeHtml(repo.html_url)}" target="_blank" class="flex gap-2 justify-center items-center">
+                ${escapeHtml(repo.name)}
+                <img src="https://github.githubassets.com/favicons/favicon-dark.png" alt="Github">
+              </a>
+            </h3>
+            <p class="text-m text-gray-400">${escapeHtml(date)}</p>
+            ${
+              stack.length
+                ? `<div class="flex flex-wrap gap-2 mt-2">
+                    ${stack
+                      .map(
+                        (tech) =>
+                          `<span class="text-s px-2 py-1 border border-gray-600 rounded text-gray-300">${escapeHtml(tech)}</span>`,
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            ${
+              description
+                ? `<p class="mt-2 text-gray-300">${escapeHtml(description)}</p>`
+                : ""
+            }
+          </div>`;
+      });
+
+      list.innerHTML = items.join("");
+    } catch {
+      list.innerHTML =
+        '<div class="mb-10 ml-6 relative text-gray-400">Could not load repositories.</div>';
+    }
+  }
+
+  loadRepos();
+</script>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TextBlock from "../../components/TextBlock.astro";
+import { getPostSlugs, getKeySlugs, resolvePost } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  // Beide Quellen: Markdown-Posts und PGP-Keys (wie der alte Runtime-Lookup).
+  const slugs = [...getPostSlugs(), ...getKeySlugs()];
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug ?? "";
+const post = resolvePost(slug);
+
+const title = post ? slug : "Nicht gefunden";
+const content = post?.content ?? "# 404\nPost nicht gefunden.";
+---
+
+<BaseLayout>
+  <TextBlock title={title} text={content} />
+</BaseLayout>

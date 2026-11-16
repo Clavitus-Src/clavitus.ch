@@ -1,0 +1,91 @@
+<div data-fake-notification class="fake-notification">
+  <p data-fn-title class="text-sm text-zinc-400"></p>
+  <p data-fn-headline class="text-lg font-bold text-cyan-500 mt-1"></p>
+  <p data-fn-text class="text-base text-zinc-300 mt-1"></p>
+  <a
+    data-fn-link
+    href="https://www.linuxbeginner.org/linux-for-beginners-start-here/"
+    class="text-base text-green-500 font-bold mt-2 inline-block"
+  ></a>
+</div>
+
+<script>
+  interface Message {
+    title: string;
+    headline: string;
+    text: string;
+    link: string;
+  }
+
+  const messages: Record<string, Message> = {
+    Windows: {
+      title: "Clavitus · System Notification",
+      headline: "Want more time to get things done?",
+      text: "Switch to an operating system that doesn't get in your way when you're trying to work.",
+      link: "Switch to Linux →",
+    },
+    macOS: {
+      title: "Clavitus · Compatibility Assistant",
+      headline: "Are you happy in this relationship?",
+      text: "You deserve an operating system that respects your freedom.",
+      link: "How to leave a toxic OS →",
+    },
+  };
+
+  function detectOS(): string {
+    const ua = navigator.userAgent;
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Mac/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unbekannt";
+  }
+
+  const container = document.querySelector<HTMLElement>(
+    "[data-fake-notification]",
+  );
+  const message = messages[detectOS()];
+
+  if (container && message) {
+    // Wie das alte `v-if="message"`: nur auf Windows/macOS einblenden.
+    container.style.display = "block";
+    container.querySelector("[data-fn-title]")!.textContent = message.title;
+    container.querySelector("[data-fn-headline]")!.textContent =
+      message.headline;
+    container.querySelector("[data-fn-text]")!.textContent = message.text;
+    container.querySelector("[data-fn-link]")!.textContent = message.link;
+
+    // Slidet rein
+    setTimeout(() => container.classList.add("is-visible"), 2000);
+
+    // Und wieder weg
+    setTimeout(() => container.classList.remove("is-visible"), 30000);
+  }
+</script>
+
+<style>
+  .fake-notification {
+    display: none; /* erst per JS auf Windows/macOS eingeblendet */
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 50;
+    width: 24rem;
+    padding: 1.25rem;
+    border-radius: 0.375rem;
+    background-color: #27272a; /* neutral-800 */
+    border: 1px solid #3f3f46; /* zinc-700 */
+    color: #fff;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transition: all 0.5s;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    transform: translateX(120%);
+    opacity: 0;
+  }
+
+  .fake-notification.is-visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+</style>

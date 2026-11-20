@@ -4,4 +4,4 @@ Personal developer portfolio of Clavitus. Projects in software development, Linu
 
 ## Introduction
 
-[Hello I`m Clavitus](https://clavitus.ch/): This section introduces Clavitus, providing insights into his background, skills, and interests in various fields including software development and cybersecurity. It serves as a personal touchpoint for visitors to understand Clavitus's professional journey and expertise.
+[Hello I'm Clavitus](https://clavitus.ch/): This section introduces Clavitus, providing insights into his background, skills, and interests in various fields including software development and cybersecurity. It serves as a personal touchpoint for visitors to understand Clavitus's professional journey and expertise.

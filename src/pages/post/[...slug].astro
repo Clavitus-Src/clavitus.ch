@@ -10,12 +10,10 @@ export async function getStaticPaths() {
 }
 
 const slug = Astro.params.slug ?? "";
-const post = resolvePost(slug);
-
-const title = post ? slug : "Nicht gefunden";
-const content = post?.content ?? "# 404\nPost nicht gefunden.";
+// getStaticPaths erzeugt nur gültige Slugs, daher trifft resolvePost immer.
+const post = resolvePost(slug)!;
 ---
 
 <BaseLayout>
-  <TextBlock title={title} text={content} />
+  <TextBlock title={slug} text={post.content} />
 </BaseLayout>

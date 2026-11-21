@@ -9,21 +9,21 @@ const links = [
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md text-white">
-  <ul class="flex pt-4 md:pt-2 justify-center items-center gap-0.5 md:gap-6 text-lg md:text-2xl py-2 border-b">
+  <ul class="flex pt-4 md:pt-2 justify-start md:justify-center items-center gap-0.5 md:gap-6 text-lg md:text-2xl py-2 border-b overflow-x-auto">
     {links.map((link) => (
       <li
         data-nav
-        class="p-2 rounded-md border-2 border-transparent transition"
+        class="p-1.5 md:p-2 rounded-md border-2 border-transparent transition whitespace-nowrap"
       >
         <a href={link.href}>{link.label}</a>
       </li>
     ))}
 
-    <li data-nav class="p-2 rounded-md border-2 border-transparent transition">
+    <li data-nav class="p-1.5 md:p-2 rounded-md border-2 border-transparent transition whitespace-nowrap">
       <a href="/post/info_info@clavitus.ch-0x901A4C716FEC8145-pub.asc">PGP</a>
     </li>
 
-    <li data-nav class="p-2 rounded-md border-2 border-transparent transition">
+    <li data-nav class="p-1.5 md:p-2 rounded-md border-2 border-transparent transition whitespace-nowrap">
       <a target="_blank" href="https://status.clavitus.ch/status/dash">
         Status
       </a>

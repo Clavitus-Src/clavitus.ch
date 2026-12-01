@@ -1,0 +1,48 @@
+---
+
+const buttons = [
+    {
+        link: "https://translifeline.org/",
+        pic: "/assets/transnow2.DhbZgRj9.webp",
+        alt: "Trans rights now"
+    },
+    {
+        link: "https://repair.eu/",
+        pic: "/assets/right2repair.DrOD4c0s.webp",
+        alt: "Right to repair"
+    },
+    {
+        link: "https://www.penguinsinternational.org/",
+        pic: "/assets/penguins.fz9MioCz.webp",
+        alt: "Powered by penguins"
+    },
+    {
+        link: "https://www.torproject.org/",
+        pic: "/assets/tor.DTSbeINQ.webp",
+        alt: "Tor",
+    }
+];
+---
+
+<section>
+    <ul class="mt-5 md:flex md:flex-wrap md:gap-5 justify-center">
+        {buttons.map((item) => ( 
+            <li>
+                    {/*link */}
+                 <a href={item.link} 
+                 target="_blank" 
+                 rel="noreferrer" 
+                 data-umami-event="badge" 
+                 data-umami-event-name={item.alt}>
+                    {/*pic */}
+                    <img src={item.pic} 
+                    width="136" 
+                    height="46" 
+                    alt={item.alt}
+                    loading="lazy" 
+                    decoding="async">
+                </a>
+            </li>
+        ))}
+    </ul>
+</section>

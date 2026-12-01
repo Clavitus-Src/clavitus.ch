@@ -15,7 +15,7 @@
     "@fontsource/vt323": "^5.2.7",
     "astro": "^7.4.12",
     "marked": "^18.1.1",
-    "mermaid": "^11.17.2"
+    "mermaid": "^12.4.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

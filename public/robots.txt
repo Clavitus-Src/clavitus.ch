@@ -2,7 +2,23 @@
 User-agent: *
 Allow: /
 
-# Block AI training / data-collection crawlers.
+# Explicitly allow Google, Anthropic, and Mistral AI crawlers.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# Block other AI training / data-collection crawlers.
 User-agent: GPTBot
 Disallow: /
 
@@ -15,16 +31,7 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
 User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Amazonbot
@@ -42,13 +49,10 @@ Disallow: /
 User-agent: cohere-ai
 Disallow: /
 
-User-agent: MistralAI-User
-Disallow: /
-
 User-agent: Bytespider
 Disallow: /
 
-# Modern signal (Google / Microsoft / OpenAI proposal).
-Content-Signal: search=yes, ai-input=no, ai-train=no
+# Modern signal (allow AI input/grounding; training remains disallowed).
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://clavitus.ch/sitemap.xml

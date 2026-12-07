@@ -3,10 +3,10 @@
   class="w-full max-w-full overflow-x-auto rounded-2xl bg-neutral-900 p-5 shadow-sm ring-1 ring-white/5"
 >
   <div data-loading class="py-8 text-center text-sm text-neutral-300">
-    Lade Contributions…
+    Load Contributions…
   </div>
   <div data-error class="hidden py-8 text-center text-sm text-neutral-300">
-    Daten konnten nicht geladen werden.
+    Data could not be fetched
   </div>
   <div data-content class="hidden mx-auto flex w-max flex-col gap-2"></div>
 </div>
@@ -161,9 +161,9 @@
           <div class="flex gap-[3px]">${gridHtml}</div>
         </div>
         <div class="ml-8 flex items-center gap-1 pt-1 text-xs text-neutral-300">
-          <span>Weniger</span>
+          <span>-</span>
           ${legendHtml}
-          <span>Mehr</span>
+          <span>+</span>
         </div>`;
 
       loadingEl.classList.add("hidden");

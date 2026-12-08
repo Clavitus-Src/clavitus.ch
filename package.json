@@ -10,6 +10,7 @@
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write ."
+    "deploy": "npm run build && rsync -avzc --delete dist/ root@clavitus.dmz:/var/www/html/"
   },
   "dependencies": {
     "@fontsource/vt323": "^5.2.7",

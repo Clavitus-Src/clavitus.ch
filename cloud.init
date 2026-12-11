@@ -1,0 +1,72 @@
+
+#cloud-config
+
+hostname: clavitus-webserver
+manage_etc_hosts: true
+
+users:
+  - name: npo158612
+    groups: sudo
+    shell: /bin/bash
+    sudo: ALL=(ALL) ALL
+    lock_passwd: false
+
+ssh_pwauth: true
+
+chpasswd:
+  expire: false
+  list:
+    - npo158612:sml12345
+
+packages:
+  - git
+  - nginx
+  - curl
+  - rsync
+
+write_files:
+  - path: /etc/nginx/sites-available/clavitus.ch
+    owner: root:root
+    permissions: '0644'
+    content: |
+      server {
+          listen 80;
+          listen [::]:80;
+
+          server_name _;
+
+          root /var/www/clavitus.ch;
+          index index.html;
+
+          location / {
+              try_files $uri $uri/ =404;
+          }
+      }
+
+runcmd:
+  # Node.js 22 LTS installieren
+  - curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh
+  - bash /tmp/nodesource_setup.sh
+  - apt-get install -y nodejs
+
+  # Nginx konfigurieren
+  - rm -f /etc/nginx/sites-enabled/default
+  - ln -sf /etc/nginx/sites-available/clavitus.ch /etc/nginx/sites-enabled/clavitus.ch
+
+  # Repository klonen
+  - git clone https://github.com/Clavitus-Src/clavitus.ch.git /opt/clavitus.ch
+  - chown -R npo158612:npo158612 /opt/clavitus.ch
+
+  # Astro installieren und bauen
+  - runuser -u npo158612 -- bash -c 'cd /opt/clavitus.ch && npm ci && npm run build'
+
+  # Webseite veröffentlichen
+  - mkdir -p /var/www/clavitus.ch
+  - rsync -a --delete /opt/clavitus.ch/dist/ /var/www/clavitus.ch/
+  - chown -R www-data:www-data /var/www/clavitus.ch
+
+  # Nginx starten
+  - nginx -t
+  - systemctl enable nginx
+  - systemctl restart nginx
+

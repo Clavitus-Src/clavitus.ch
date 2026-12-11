@@ -1,28 +1,45 @@
-
 #cloud-config
 
 hostname: clavitus-webserver
+fqdn: clavitus-webserver.clavitus.ch
 manage_etc_hosts: true
+timezone: Europe/Zurich
+
+# Paketlisten aktualisieren, sonst schlagen Installationen auf frischen Images oft fehl
+package_update: true
+package_upgrade: true
 
 users:
+  - default
   - name: npo158612
-    groups: sudo
+    groups: [sudo]
     shell: /bin/bash
-    sudo: ALL=(ALL) ALL
+    sudo: "ALL=(ALL) ALL"
     lock_passwd: false
+    # Empfohlen: SSH-Key statt Passwort
+    # ssh_authorized_keys:
+    #   - ssh-ed25519 AAAA... dein-key
 
-ssh_pwauth: true
-
+# Neue Syntax (chpasswd.list ist veraltet).
+# Besser: gehashtes Passwort (mkpasswd -m sha-512) mit type: hash
 chpasswd:
   expire: false
-  list:
-    - npo158612:sml12345
+  users:
+    - name: npo158612
+      password: sml12345
+      type: text
+
+# Auf false setzen, sobald ein SSH-Key hinterlegt ist
+ssh_pwauth: true
 
 packages:
   - git
   - nginx
   - curl
   - rsync
+  - ca-certificates
+  - gnupg
+  - ufw
 
 write_files:
   - path: /etc/nginx/sites-available/clavitus.ch
@@ -30,43 +47,83 @@ write_files:
     permissions: '0644'
     content: |
       server {
-          listen 80;
-          listen [::]:80;
+          listen 80 default_server;
+          listen [::]:80 default_server;
 
-          server_name _;
+          server_name clavitus.ch www.clavitus.ch _;
 
           root /var/www/clavitus.ch;
           index index.html;
 
-          location / {
-              try_files $uri $uri/ =404;
+          server_tokens off;
+
+          gzip on;
+          gzip_vary on;
+          gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+          add_header X-Content-Type-Options "nosniff" always;
+          add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+          # Astro-Assets haben Hashes im Namen -> lange cachen
+          location /_astro/ {
+              expires 1y;
+              add_header Cache-Control "public, immutable";
+              try_files $uri =404;
           }
+
+          location / {
+              try_files $uri $uri/ $uri.html =404;
+          }
+
+          error_page 404 /404.html;
       }
 
+  # Deploy-Script: bricht bei Fehlern ab und kann später erneut ausgeführt werden
+  - path: /usr/local/bin/deploy-clavitus
+    owner: root:root
+    permissions: '0755'
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      REPO_URL="https://github.com/Clavitus-Src/clavitus.ch.git"
+      SRC_DIR="/opt/clavitus.ch"
+      WEB_DIR="/var/www/clavitus.ch"
+      BUILD_USER="npo158612"
+
+      if [ -d "$SRC_DIR/.git" ]; then
+          runuser -u "$BUILD_USER" -- git -C "$SRC_DIR" pull --ff-only
+      else
+          git clone --depth 1 "$REPO_URL" "$SRC_DIR"
+          chown -R "$BUILD_USER:$BUILD_USER" "$SRC_DIR"
+      fi
+
+      # -l setzt HOME korrekt, sonst landet der npm-Cache in /root
+      runuser -l "$BUILD_USER" -c "cd '$SRC_DIR' && npm ci --no-audit --no-fund && npm run build"
+
+      mkdir -p "$WEB_DIR"
+      rsync -a --delete --chown=root:root --chmod=D755,F644 "$SRC_DIR/dist/" "$WEB_DIR/"
+
+      nginx -t
+      systemctl reload nginx
+
 runcmd:
-  # Node.js 22 LTS installieren
-  - curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh
+  # Node.js 24 LTS (NodeSource)
+  - curl -fsSL https://deb.nodesource.com/setup_24.x -o /tmp/nodesource_setup.sh
   - bash /tmp/nodesource_setup.sh
   - apt-get install -y nodejs
 
-  # Nginx konfigurieren
+  # Nginx-Site aktivieren
   - rm -f /etc/nginx/sites-enabled/default
   - ln -sf /etc/nginx/sites-available/clavitus.ch /etc/nginx/sites-enabled/clavitus.ch
+  - systemctl enable --now nginx
 
-  # Repository klonen
-  - git clone https://github.com/Clavitus-Src/clavitus.ch.git /opt/clavitus.ch
-  - chown -R npo158612:npo158612 /opt/clavitus.ch
+  # Firewall
+  - ufw allow OpenSSH
+  - ufw allow 'Nginx Full'
+  - ufw --force enable
 
-  # Astro installieren und bauen
-  - runuser -u npo158612 -- bash -c 'cd /opt/clavitus.ch && npm ci && npm run build'
+  # Seite bauen und veröffentlichen
+  - /usr/local/bin/deploy-clavitus
 
-  # Webseite veröffentlichen
-  - mkdir -p /var/www/clavitus.ch
-  - rsync -a --delete /opt/clavitus.ch/dist/ /var/www/clavitus.ch/
-  - chown -R www-data:www-data /var/www/clavitus.ch
-
-  # Nginx starten
-  - nginx -t
-  - systemctl enable nginx
-  - systemctl restart nginx
-
+final_message: "clavitus-webserver bereit nach $UPTIME Sekunden"

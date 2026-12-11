@@ -47,6 +47,3 @@ Blog posts and the PGP public key live in `public/block-posts/*.md` and
 
 ## Push it like this on the server
 
-```bash
-npm run build && scp -r dist/* root@clavitus.dmz:/var/www/portfolio
-```
